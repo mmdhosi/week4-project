@@ -23,6 +23,10 @@ object ExpenseValidator {
         title = if (title.isBlank()) "Enter a title." else null,
         amount = if ((amountText.toLongOrNull() ?: 0L) <= 0L) "Enter a positive whole-toman amount." else null,
         payer = if (members.none { it.id == payerId }) "Choose who paid." else null,
-        participants = if (participantIds.none { id -> members.any { it.id == id } }) "Choose at least one participant." else null
+        participants = when {
+            participantIds.isEmpty() -> "Choose at least one participant."
+            participantIds.any { id -> members.none { it.id == id } } -> "Choose participants from this group only."
+            else -> null
+        }
     )
 }
