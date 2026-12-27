@@ -22,22 +22,22 @@ object ExpenseValidator {
     ): ExpenseErrors {
         val amount = amountText.toLongOrNull()
         return ExpenseErrors(
-        title = when {
-            title.isBlank() -> "Enter a title."
-            title.trim().length > 100 -> "Use a title of 100 characters or fewer."
-            else -> null
-        },
-        amount = when {
-            amount == null || amount <= 0L -> "Enter a positive whole-toman amount."
-            currentTotal < 0L || amount > Long.MAX_VALUE - currentTotal -> "This expense would exceed the maximum group total."
-            else -> null
-        },
-        payer = if (members.none { it.id == payerId }) "Choose who paid." else null,
-        participants = when {
-            participantIds.isEmpty() -> "Choose at least one participant."
-            participantIds.any { id -> members.none { it.id == id } } -> "Choose participants from this group only."
-            else -> null
-        }
+            title = when {
+                title.isBlank() -> "Enter a title."
+                title.trim().length > 100 -> "Use a title of 100 characters or fewer."
+                else -> null
+            },
+            amount = when {
+                amount == null || amount <= 0L -> "Enter a positive whole-toman amount."
+                currentTotal < 0L || amount > Long.MAX_VALUE - currentTotal -> "This expense would exceed the maximum group total."
+                else -> null
+            },
+            payer = if (members.none { it.id == payerId }) "Choose who paid." else null,
+            participants = when {
+                participantIds.isEmpty() -> "Choose at least one participant."
+                participantIds.any { id -> members.none { it.id == id } } -> "Choose participants from this group only."
+                else -> null
+            }
         )
     }
 }
