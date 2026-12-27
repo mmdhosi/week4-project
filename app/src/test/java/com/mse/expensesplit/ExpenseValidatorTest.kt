@@ -1,0 +1,17 @@
+package com.mse.expensesplit
+
+import com.mse.expensesplit.data.ExpenseValidator
+import com.mse.expensesplit.data.Member
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+
+class ExpenseValidatorTest {
+    private val sara = Member(id = "sara", name = "Sara")
+    private val members = listOf(sara)
+
+    @Test
+    fun validate_zeroAmount_returnsAmountError() {
+        val errors = ExpenseValidator.validate("Taxi", "0", sara.id, setOf(sara.id), members)
+        assertNotNull(errors.amount)
+    }
+}

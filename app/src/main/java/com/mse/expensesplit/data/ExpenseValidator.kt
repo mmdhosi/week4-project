@@ -1,0 +1,22 @@
+package com.mse.expensesplit.data
+
+/** A null message means that field is valid. */
+data class ExpenseErrors(
+    val title: String? = null,
+    val amount: String? = null,
+    val payer: String? = null,
+    val participants: String? = null
+) {
+    val isValid: Boolean
+        get() = title == null && amount == null && payer == null && participants == null
+}
+
+object ExpenseValidator {
+    fun validate(
+        title: String,
+        amountText: String,
+        payerId: String?,
+        participantIds: Set<String>,
+        members: List<Member>
+    ): ExpenseErrors = ExpenseErrors()
+}
