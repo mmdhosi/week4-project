@@ -3,6 +3,7 @@ package com.mse.expensesplit
 import com.mse.expensesplit.data.ExpenseValidator
 import com.mse.expensesplit.data.Member
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class ExpenseValidatorTest {
@@ -18,6 +19,15 @@ class ExpenseValidatorTest {
     @Test
     fun validate_noParticipants_returnsParticipantsError() {
         val errors = ExpenseValidator.validate("Taxi", "90000", sara.id, emptySet(), members)
+        assertNotNull(errors.participants)
+    }
+
+    @Test
+    fun validate_mixedGroupAndUnknownParticipants_returnsParticipantsError() {
+        val errors = ExpenseValidator.validate("Taxi", "90000", sara.id, setOf(sara.id, "outsider"), members)
+        assertNull(errors.title)
+        assertNull(errors.amount)
+        assertNull(errors.payer)
         assertNotNull(errors.participants)
     }
 }
