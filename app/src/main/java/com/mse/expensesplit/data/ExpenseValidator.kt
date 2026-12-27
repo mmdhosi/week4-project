@@ -19,6 +19,7 @@ object ExpenseValidator {
         participantIds: Set<String>,
         members: List<Member>
     ): ExpenseErrors = ExpenseErrors(
-        amount = if ((amountText.toLongOrNull() ?: 0L) <= 0L) "Enter a positive whole-toman amount." else null
+        amount = if ((amountText.toLongOrNull() ?: 0L) <= 0L) "Enter a positive whole-toman amount." else null,
+        participants = if (participantIds.isEmpty()) "Choose at least one participant." else null
     )
 }
