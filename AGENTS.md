@@ -4,6 +4,8 @@ ExpenseSplit is a Kotlin Android app built with Jetpack Compose and Material 3. 
 
 ## Implementation
 
+- Test protection: do not modify, delete, skip, or weaken tests unless specifically authorized. Add only the specified regression tests during red stages. The Week 4 shared-state fixture repair is explicitly authorized; preserve its original assertions.
+
 - Start from `app/src/main/java/com/mse/expensesplit/ui/screens/GroupScreen.kt`. Follow the selected group ID from `MainActivity.kt` and preserve the existing Home flow.
 - For screen work, open the [Figma design](https://www.figma.com/design/UYhCGiVeUDWbzPwIEBvmAO/Untitled?node-id=13-3) and read [DesignMapping.md](docs/DesignMapping.md) to match the Compose components and theme tokens to the designs. Reuse the supplied buttons and inputs, and use theme tokens for color, typography, and spacing.
 - Use `GroupStore` for members and expenses. A newly created group starts with zero members, so the workflow must let users add members before recording an expense.
