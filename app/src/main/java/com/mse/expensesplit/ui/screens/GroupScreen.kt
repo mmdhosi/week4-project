@@ -29,6 +29,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import com.mse.expensesplit.data.Expense
+import com.mse.expensesplit.data.ExpenseErrors
+import com.mse.expensesplit.data.ExpenseValidator
 import com.mse.expensesplit.data.Group
 import com.mse.expensesplit.data.GroupStore
 import com.mse.expensesplit.data.Member
@@ -44,15 +46,7 @@ import java.util.Locale
 /**
  * Field errors of the expense form. A null field means that field is valid.
  */
-data class ExpenseFormErrors(
-    val title: String? = null,
-    val amount: String? = null,
-    val payer: String? = null,
-    val participants: String? = null
-) {
-    val isValid: Boolean
-        get() = title == null && amount == null && payer == null && participants == null
-}
+typealias ExpenseFormErrors = ExpenseErrors
 
 /**
  * Week 3 validation rules: a title, a positive whole-toman amount that fits
@@ -63,22 +57,9 @@ fun validateExpenseForm(
     amountText: String,
     payerId: String?,
     participantIds: Set<String>,
-    members: List<Member>
-): ExpenseFormErrors {
-    val memberIds = members.map { it.id }.toSet()
-    val amount = amountText.toLongOrNull()
-    return ExpenseFormErrors(
-        title = if (title.isBlank()) "Enter a title." else null,
-        amount = when {
-            amountText.isBlank() -> "Enter an amount."
-            amount == null -> "Enter a whole number of tomans."
-            amount <= 0 -> "The amount must be more than zero."
-            else -> null
-        },
-        payer = if (payerId == null || payerId !in memberIds) "Choose who paid." else null,
-        participants = if (participantIds.none { it in memberIds }) "Choose at least one participant." else null
-    )
-}
+    members: List<Member>,
+    currentTotal: Long = 0L
+): ExpenseFormErrors = ExpenseValidator.validate(title, amountText, payerId, participantIds, members, currentTotal)
 
 /**
  * One open group: its members, the Add Expense form, and the receipt with
@@ -231,7 +212,10 @@ private fun ExpenseForm(group: Group) {
     PrimaryButton(
         text = "Save expense",
         onClick = {
-            val result = validateExpenseForm(title, amountText, payerId, participantIds, group.members)
+            val result = validateExpenseForm(
+                title, amountText, payerId, participantIds, group.members,
+                currentTotal = group.expenses.sumOf { it.amount }
+            )
             errors = result
             if (result.isValid) {
                 GroupStore.addExpense(

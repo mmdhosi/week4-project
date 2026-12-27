@@ -17,9 +17,12 @@ object ExpenseValidator {
         amountText: String,
         payerId: String?,
         participantIds: Set<String>,
-        members: List<Member>
+        members: List<Member>,
+        currentTotal: Long = 0L
     ): ExpenseErrors = ExpenseErrors(
+        title = if (title.isBlank()) "Enter a title." else null,
         amount = if ((amountText.toLongOrNull() ?: 0L) <= 0L) "Enter a positive whole-toman amount." else null,
-        participants = if (participantIds.isEmpty()) "Choose at least one participant." else null
+        payer = if (members.none { it.id == payerId }) "Choose who paid." else null,
+        participants = if (participantIds.none { id -> members.any { it.id == id } }) "Choose at least one participant." else null
     )
 }
