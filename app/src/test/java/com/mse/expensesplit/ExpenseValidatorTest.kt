@@ -40,4 +40,14 @@ class ExpenseValidatorTest {
         assertNull(errors.participants)
         assertNotNull(errors.title)
     }
+
+    @Test
+    fun validate_totalWouldOverflow_returnsAmountError() {
+        assertNull(ExpenseValidator.validate("Taxi", "1", sara.id, setOf(sara.id), members, Long.MAX_VALUE - 1).amount)
+        val errors = ExpenseValidator.validate("Taxi", "1", sara.id, setOf(sara.id), members, Long.MAX_VALUE)
+        assertNull(errors.title)
+        assertNull(errors.payer)
+        assertNull(errors.participants)
+        assertNotNull(errors.amount)
+    }
 }
