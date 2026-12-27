@@ -14,4 +14,10 @@ class ExpenseValidatorTest {
         val errors = ExpenseValidator.validate("Taxi", "0", sara.id, setOf(sara.id), members)
         assertNotNull(errors.amount)
     }
+
+    @Test
+    fun validate_noParticipants_returnsParticipantsError() {
+        val errors = ExpenseValidator.validate("Taxi", "90000", sara.id, emptySet(), members)
+        assertNotNull(errors.participants)
+    }
 }
