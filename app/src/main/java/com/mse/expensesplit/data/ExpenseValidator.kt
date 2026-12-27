@@ -20,7 +20,11 @@ object ExpenseValidator {
         members: List<Member>,
         currentTotal: Long = 0L
     ): ExpenseErrors = ExpenseErrors(
-        title = if (title.isBlank()) "Enter a title." else null,
+        title = when {
+            title.isBlank() -> "Enter a title."
+            title.trim().length > 100 -> "Use a title of 100 characters or fewer."
+            else -> null
+        },
         amount = if ((amountText.toLongOrNull() ?: 0L) <= 0L) "Enter a positive whole-toman amount." else null,
         payer = if (members.none { it.id == payerId }) "Choose who paid." else null,
         participants = when {
