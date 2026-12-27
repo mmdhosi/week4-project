@@ -4,6 +4,7 @@ import com.mse.expensesplit.data.ExpenseValidator
 import com.mse.expensesplit.data.Member
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ExpenseValidatorTest {
@@ -49,5 +50,15 @@ class ExpenseValidatorTest {
         assertNull(errors.payer)
         assertNull(errors.participants)
         assertNotNull(errors.amount)
+    }
+
+    @Test
+    fun validate_validExpense_returnsNoErrors() {
+        val errors = ExpenseValidator.validate("Taxi", "90000", sara.id, setOf(sara.id), members)
+        assertNull(errors.title)
+        assertNull(errors.amount)
+        assertNull(errors.payer)
+        assertNull(errors.participants)
+        assertTrue(errors.isValid)
     }
 }
