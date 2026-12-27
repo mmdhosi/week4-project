@@ -30,4 +30,14 @@ class ExpenseValidatorTest {
         assertNull(errors.payer)
         assertNotNull(errors.participants)
     }
+
+    @Test
+    fun validate_titleOver100Characters_returnsTitleError() {
+        assertNull(ExpenseValidator.validate("x".repeat(100), "90000", sara.id, setOf(sara.id), members).title)
+        val errors = ExpenseValidator.validate("x".repeat(101), "90000", sara.id, setOf(sara.id), members)
+        assertNull(errors.amount)
+        assertNull(errors.payer)
+        assertNull(errors.participants)
+        assertNotNull(errors.title)
+    }
 }
